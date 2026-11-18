@@ -13,6 +13,6 @@ int main(void)
         motor_poll();   /* 软启动: 缓慢提速到 MOTOR_MAX_SPEED */
         card_poll();    /* 刷卡识别 -> 语音播报 */
 
-      delay_ms(10);  /* 10ms */
+     delay_ms(5);   /* 5ms */
     }
 }
