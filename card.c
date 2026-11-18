@@ -3,6 +3,7 @@
 #include "USART1.h"
 #include "USART2.h"
 #include "LED.h"
+#include "delay.h"
 
 void card_init(void)
 {
@@ -20,7 +21,9 @@ void card_poll(void)
     if (usart1_card_uid_ok()) {          /* 0x90: 刷到一张新卡 */
         usart1_card_read_block(4);       /* 下发读块命令拿卡内文字 */
         usart1_card_uid_clr();
-        led_toggle();
+        led_on();               /* 每次读卡: LED 亮一下再灭 */
+        delay_ms(100);
+        led_off();
     }
 
     if (usart1_card_text_ok()) {         /* 0x91: 文字就绪 */
