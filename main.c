@@ -5,14 +5,13 @@
 int main(void)
 {
     delay_init();
+    motor_init();   //tb6612
+    card_init();    //读卡+led
 
-    motor_init();   /* TB6612 + 方向 */
-    card_init();    /* 读卡 + 语音 + 指示灯 */
-
-    while (1) {
-        motor_poll();   /* 软启动: 缓慢提速到 MOTOR_MAX_SPEED */
-        card_poll();    /* 刷卡识别 -> 语音播报 */
-
-     delay_ms(5);   /* 5ms */
+    while (1) 
+    {
+    motor_poll();  //缓慢启动
+    card_poll();  //读卡加播报
+    delay_ms(5);   
     }
 }
