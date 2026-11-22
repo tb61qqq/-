@@ -1,7 +1,7 @@
-#ifndef __CARD_H
-#define __CARD_H
+#ifndef CARD_H
+#define CARD_H
 
 void card_init(void);
 void card_poll(void);
 
-#endif
+#endif /* CARD_H */

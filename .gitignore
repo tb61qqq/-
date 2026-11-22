@@ -13,3 +13,10 @@
 # eide template
 *.ept
 *.eide-template
+
+# build artifacts
+*.o
+*.map
+*.lst
+*.uvguix.*
+/Listings

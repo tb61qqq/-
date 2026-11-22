@@ -1,9 +1,13 @@
 #include "card.h"
+#include "app.h"
 #include "sys.h"
 #include "USART1.h"
 #include "USART2.h"
 #include "LED.h"
-#include "delay.h"
+
+#define LED_ON_TICKS  (100 / POLL_PERIOD_MS)   /* 刷卡灯亮的时长 */
+
+static u8 led_ticks = 0;
 
 void card_init(void)
 {
@@ -21,14 +25,18 @@ void card_poll(void)
     if (usart1_card_uid_ok()) {          /* 0x90: 刷到一张新卡 */
         usart1_card_read_block(4);       /* 下发读块命令拿卡内文字 */
         usart1_card_uid_clr();
-        led_on();               /* 每次读卡: LED 亮一下再灭 */
-        delay_ms(100);
+        led_on();                        /* 亮 LED_ON_TICKS 个周期后灭, 不阻塞主循环 */
+        led_ticks = LED_ON_TICKS;
+    }
+    if (led_ticks && --led_ticks == 0) {
         led_off();
     }
 
     if (usart1_card_text_ok()) {         /* 0x91: 文字就绪 */
         n = usart1_card_get_text(gbk);
-        if (n > sizeof(gbk)) n = sizeof(gbk);   /* 卡内文字超缓存时截断, 防越界 */
+        if (n > (u8)sizeof(gbk)) {
+            n = (u8)sizeof(gbk);         /* 卡内文字超缓存时截断, 防越界 */
+        }
         for (i = 0; i < n; i++) {
             usart2_voice_send_byte(gbk[i]);     /* 转发GBK给语音模块 */
         }

@@ -1,5 +1,5 @@
-#ifndef __MOTOR_H
-#define __MOTOR_H
+#ifndef MOTOR_H
+#define MOTOR_H
 
 /* ===== 电机软启动参数 =====
  * MOTOR_MAX_SPEED : 匀速时的转速(0~999)，越大转越快
@@ -13,4 +13,4 @@
 void motor_init(void);
 void motor_poll(void);
 
-#endif
+#endif /* MOTOR_H */
