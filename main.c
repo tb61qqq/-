@@ -4,7 +4,7 @@
 #include "card.h"
 #include "OLED.h"
 
-#define DISPLAY_REFRESH_MS  200   /* OLED刷新周期(ms), 比主循环慢, 避免I2C拖慢轮询 */
+#define DISPLAY_REFRESH_MS  200   
 
 static void display_poll(void)
 {
@@ -25,14 +25,14 @@ static void display_poll(void)
 int main(void)
 {
     delay_init();
-    OLED_Init();    /* oled显示, 依赖delay_init */
-    motor_init();   /* tb6612 */
-    card_init();    /* 读卡+led */
+    OLED_Init();    
+    motor_init();   
+    card_init();    
 
     while (1) {
-        motor_poll();   /* 缓慢启动 */
-        card_poll();    /* 读卡加播报 */
-        display_poll(); /* 刷新oled */
+        motor_poll();  //缓慢启动
+        card_poll();    //读卡器播报
+        display_poll(); //oled
         delay_ms(POLL_PERIOD_MS);
     }
 }
