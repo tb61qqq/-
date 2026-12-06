@@ -31,3 +31,8 @@ void motor_poll(void)
     }
     motor_a_set(MOTOR_REVERSE, motor_spd);
 }
+
+u16 motor_get_speed(void)
+{
+    return motor_spd;
+}

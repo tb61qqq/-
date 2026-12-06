@@ -55,6 +55,9 @@ virtualFolder:
         - path: ../HW/USART2.c
         - path: ../HW/USART3.c
         - path: ../HW/LED.c
+        - path: ../HW/OLED.c
+        - path: ../HW/OLED.h
+        - path: ../HW/OLED_Font.h
       folders: []
     - name: SYSTEM
       files:

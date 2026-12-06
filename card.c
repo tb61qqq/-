@@ -8,6 +8,7 @@
 #define LED_ON_TICKS  (100 / POLL_PERIOD_MS)   /* 刷卡灯亮的时长 */
 
 static u8 led_ticks = 0;
+static u16 punch_cnt = 0;   /* 打卡次数 */
 
 void card_init(void)
 {
@@ -25,6 +26,7 @@ void card_poll(void)
     if (usart1_card_uid_ok()) {          /* 0x90: 刷到一张新卡 */
         usart1_card_read_block(4);       /* 下发读块命令拿卡内文字 */
         usart1_card_uid_clr();
+        punch_cnt++;            /* 每刷一次卡, 打卡次数 +1 */
         led_on();                        /* 亮 LED_ON_TICKS 个周期后灭, 不阻塞主循环 */
         led_ticks = LED_ON_TICKS;
     }
@@ -41,4 +43,9 @@ void card_poll(void)
             usart2_voice_send_byte(gbk[i]);     /* 转发GBK给语音模块 */
         }
     }
+}
+
+u16 card_get_punch_count(void)
+{
+    return punch_cnt;
 }
