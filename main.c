@@ -16,9 +16,9 @@ static void display_poll(void)
     }
     tick = 0;
 
-    OLED_ShowString(1, 1, "Speed:");
+    OLED_ShowString(1, 1, "Speed:");//速度
     OLED_ShowNum(1, 7, motor_get_speed(), 3);
-    OLED_ShowString(2, 1, "Punch:");
+    OLED_ShowString(2, 1, "Punch:");//打卡点
     OLED_ShowNum(2, 7, card_get_punch_count(), 3);
 }
 
