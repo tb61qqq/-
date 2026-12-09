@@ -8,8 +8,8 @@
  * MOTOR_RAMP_STEP : 每次提速量(1~999)，越小启动越平滑
  * MOTOR_RAMP_DELAY: 每次提速间隔(ms)，越大启动越慢
  */
-#define MOTOR_MAX_SPEED   600
-#define MOTOR_RAMP_STEP   1
+#define MOTOR_MAX_SPEED   500
+#define MOTOR_RAMP_STEP   3
 #define MOTOR_RAMP_DELAY  20
 
 void motor_init(void);
